@@ -1,0 +1,11 @@
+node_modules
+dist
+.output
+.nitro
+.tanstack
+.turbo
+.vite
+*.log
+.env
+.env.*
+!.env.example
