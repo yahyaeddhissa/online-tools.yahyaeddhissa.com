@@ -1,14 +1,12 @@
 {
-	"name": "online-tools.yahyaeddhissa.com",
-	"image": "mcr.microsoft.com/devcontainers/typescript-node:5-26-trixie",
-	"features": {
-		"ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1": {}
-	},
-	"customizations": {
-		"vscode": {
-			"extensions": [
-				"bradlc.vscode-tailwindcss"
-			]
-		}
-	}
+  "name": "online-tools.yahyaeddhissa.com",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5-26-trixie",
+  "features": {
+    "ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["bradlc.vscode-tailwindcss", "esbenp.prettier-vscode"]
+    }
+  }
 }

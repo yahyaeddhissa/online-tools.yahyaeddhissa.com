@@ -1,6 +1,14 @@
 import { Disclosure, DisclosureContent, DisclosureProvider } from "@ariakit/react";
 import { ArrowRight, Lock, Menu, Search, ShieldCheck, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ComponentProps, type ComponentType, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { Link } from "../link";
 import { cn } from "../lib/utils";
 import type { FaqItem, Feature, NavLink, ToolMeta } from "../types";
@@ -11,384 +19,406 @@ import { Input } from "./form";
 import { ThemeToggle } from "./theme";
 
 export interface Brand {
-    name: string;
-    href: string;
-    icon: ComponentType<{ className?: string }>;
+  name: string;
+  href: string;
+  icon: ComponentType<{ className?: string }>;
 }
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
-    return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)} {...props} />;
 }
 
 export function SiteHeader({ brand, links }: { brand: Brand; links: NavLink[] }) {
-    const BrandIcon = brand.icon;
-    return (
-        <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
-            <DisclosureProvider>
-                <Container className="flex h-14 items-center justify-between gap-4">
-                    <Link href={brand.href} className="flex items-center gap-2 font-semibold">
-                        <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-                            <BrandIcon className="size-4.5" />
-                        </span>
-                        {brand.name}
-                    </Link>
-                    <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-                        {links.map((l) => (
-                            <Link
-                                key={l.href}
-                                href={l.href}
-                                className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                            >
-                                {l.label}
-                            </Link>
-                        ))}
-                    </nav>
-                    <div className="flex items-center gap-1">
-                        <ThemeToggle />
-                        <Disclosure
-                            aria-label="Toggle navigation"
-                            className="group inline-flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-muted md:hidden"
-                        >
-                            <Menu className="size-5 group-aria-expanded:hidden" aria-hidden />
-                            <X className="hidden size-5 group-aria-expanded:block" aria-hidden />
-                        </Disclosure>
-                    </div>
-                </Container>
-                <DisclosureContent className="border-t md:hidden">
-                    <Container className="grid gap-1 py-2">
-                        {links.map((l) => (
-                            <Link
-                                key={l.href}
-                                href={l.href}
-                                className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted"
-                            >
-                                {l.label}
-                            </Link>
-                        ))}
-                    </Container>
-                </DisclosureContent>
-            </DisclosureProvider>
-        </header>
-    );
+  const BrandIcon = brand.icon;
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
+      <DisclosureProvider>
+        <Container className="flex h-14 items-center justify-between gap-4">
+          <Link href={brand.href} className="flex items-center gap-2 font-semibold">
+            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+              <BrandIcon className="size-4.5" />
+            </span>
+            {brand.name}
+          </Link>
+          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <Disclosure
+              aria-label="Toggle navigation"
+              className="group inline-flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-muted md:hidden"
+            >
+              <Menu className="size-5 group-aria-expanded:hidden" aria-hidden />
+              <X className="hidden size-5 group-aria-expanded:block" aria-hidden />
+            </Disclosure>
+          </div>
+        </Container>
+        <DisclosureContent className="border-t md:hidden">
+          <Container className="grid gap-1 py-2">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </Container>
+        </DisclosureContent>
+      </DisclosureProvider>
+    </header>
+  );
 }
 
 export function SiteFooter({
-    brand,
-    description,
-    links,
+  brand,
+  description,
+  links,
 }: {
-    brand: Brand;
-    description: string;
-    links: NavLink[];
+  brand: Brand;
+  description: string;
+  links: NavLink[];
 }) {
-    return (
-        <footer className="mt-24">
-            <Container className="flex border border-dashed bg-surface rounded-xl flex-col gap-6 py-12 sm:px-12 sm:flex-row sm:items-start sm:justify-between">
-                <div className="grid gap-2">
-                    <span className="flex items-center gap-2 sm:text-5xl font-semibold">
-                        <brand.icon className="sm:size-14 text-primary" />
-                        {brand.name}
-                    </span>
-                    <p className="text-base text-muted-foreground">{description}</p>
-                    <div><p className="inline-flex items-center bg-white/4 border rounded-full pl-2 pr-3 py-1 gap-1.5 mt-8 text-xs text-muted-foreground">
-                        <Lock className="size-3.5" aria-hidden /> Nothing you process ever leaves your device
-                    </p></div>
-                </div>
-                <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                    {links.map((l) => (
-                        <Link key={l.href} href={l.href} className="text-muted-foreground hover:text-foreground">
-                            {l.label}
-                        </Link>
-                    ))}
-                </nav>
-            </Container>
-            <Container className="py-10 px-8">
-                <div>
-                    <p className="font-mono text-xs text-slate-400">All rights reserved</p>
-                    <p className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl text-white">
-                        &copy; {new Date().getFullYear()} Yahya Eddhissa
-                    </p>
-                </div>
-            </Container>
-        </footer>
-    );
+  return (
+    <footer className="mt-24">
+      <Container className="flex border border-dashed bg-surface rounded-xl flex-col gap-6 py-12 sm:px-12 sm:flex-row sm:items-start sm:justify-between">
+        <div className="grid gap-2">
+          <span className="flex items-center gap-2 sm:text-5xl font-semibold">
+            <brand.icon className="sm:size-14 text-primary" />
+            {brand.name}
+          </span>
+          <p className="text-base text-muted-foreground">{description}</p>
+          <div>
+            <p className="inline-flex items-center bg-white/4 border rounded-full pl-2 pr-3 py-1 gap-1.5 mt-8 text-xs text-muted-foreground">
+              <Lock className="size-3.5" aria-hidden /> Nothing you process ever leaves your device
+            </p>
+          </div>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </Container>
+      <Container className="py-10 px-8">
+        <div>
+          <p className="font-mono text-xs text-slate-400">All rights reserved</p>
+          <p className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl text-white">
+            &copy; {new Date().getFullYear()} Yahya Eddhissa
+          </p>
+        </div>
+      </Container>
+    </footer>
+  );
 }
 
 export function Hero({
-    eyebrow,
-    title,
-    highlight,
-    description,
-    primary,
-    secondary,
-    stats,
+  eyebrow,
+  title,
+  highlight,
+  description,
+  primary,
+  secondary,
+  stats,
 }: {
-    eyebrow?: ReactNode;
-    title: string;
-    highlight?: string;
-    description: string;
-    primary?: NavLink;
-    secondary?: NavLink;
-    stats?: { label: string; value: string }[];
+  eyebrow?: ReactNode;
+  title: string;
+  highlight?: string;
+  description: string;
+  primary?: NavLink;
+  secondary?: NavLink;
+  stats?: { label: string; value: string }[];
 }) {
-    return (
-        <section className="relative overflow-hidden border-b">
-            <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,var(--primary-soft),transparent)]"
-            />
-            <Container className="grid justify-items-center gap-6 py-16 text-center sm:py-24">
-                {eyebrow ? <Badge tone="primary">{eyebrow}</Badge> : null}
-                <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-                    {title} {highlight ? <span className="text-primary">{highlight}</span> : null}
-                </h1>
-                <p className="max-w-2xl text-lg text-balance text-muted-foreground">{description}</p>
-                <div className="flex flex-wrap justify-center gap-3">
-                    {primary ? (
-                        <Link href={primary.href} className={buttonStyles({ size: "lg" })}>
-                            {primary.label}
-                            <ArrowRight className="size-4" aria-hidden />
-                        </Link>
-                    ) : null}
-                    {secondary ? (
-                        <Link href={secondary.href} className={buttonStyles({ size: "lg", variant: "outline" })}>
-                            {secondary.label}
-                        </Link>
-                    ) : null}
-                </div>
-                {stats ? (
-                    <dl className="mt-4 flex flex-wrap justify-center gap-x-10 gap-y-4">
-                        {stats.map((s) => (
-                            <div key={s.label} className="grid gap-0.5">
-                                <dd className="text-2xl font-semibold">{s.value}</dd>
-                                <dt className="text-sm text-muted-foreground">{s.label}</dt>
-                            </div>
-                        ))}
-                    </dl>
-                ) : null}
-            </Container>
-        </section>
-    );
+  return (
+    <section className="relative overflow-hidden border-b">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,var(--primary-soft),transparent)]"
+      />
+      <Container className="grid justify-items-center gap-6 py-16 text-center sm:py-24">
+        {eyebrow ? <Badge tone="primary">{eyebrow}</Badge> : null}
+        <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+          {title} {highlight ? <span className="text-primary">{highlight}</span> : null}
+        </h1>
+        <p className="max-w-2xl text-lg text-balance text-muted-foreground">{description}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          {primary ? (
+            <Link href={primary.href} className={buttonStyles({ size: "lg" })}>
+              {primary.label}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          ) : null}
+          {secondary ? (
+            <Link
+              href={secondary.href}
+              className={buttonStyles({ size: "lg", variant: "outline" })}
+            >
+              {secondary.label}
+            </Link>
+          ) : null}
+        </div>
+        {stats ? (
+          <dl className="mt-4 flex flex-wrap justify-center gap-x-10 gap-y-4">
+            {stats.map((s) => (
+              <div key={s.label} className="grid gap-0.5">
+                <dd className="text-2xl font-semibold">{s.value}</dd>
+                <dt className="text-sm text-muted-foreground">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+      </Container>
+    </section>
+  );
 }
 
 export function Section({
-    id,
-    title,
-    description,
-    children,
-    className,
+  id,
+  title,
+  description,
+  children,
+  className,
 }: {
-    id?: string;
-    title: string;
-    description?: string;
-    children: ReactNode;
-    className?: string;
+  id?: string;
+  title: string;
+  description?: string;
+  children: ReactNode;
+  className?: string;
 }) {
-    return (
-        <section id={id} className={cn("scroll-mt-20 pt-16 sm:pt-20", className)}>
-            <Container>
-                <div className="mb-8 grid gap-2">
-                    <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
-                    {description ? <p className="max-w-2xl text-muted-foreground">{description}</p> : null}
-                </div>
-                {children}
-            </Container>
-        </section>
-    );
+  return (
+    <section id={id} className={cn("scroll-mt-20 pt-16 sm:pt-20", className)}>
+      <Container>
+        <div className="mb-8 grid gap-2">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+          {description ? <p className="max-w-2xl text-muted-foreground">{description}</p> : null}
+        </div>
+        {children}
+      </Container>
+    </section>
+  );
 }
 
 export function FeatureGrid({ features }: { features: Feature[] }) {
-    return (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map(({ title, description, icon: Icon }) => (
-                <Card key={title} className="grid content-start gap-3 p-5">
-                    <span className="grid size-10 place-items-center rounded-lg bg-primary-soft text-primary">
-                        <Icon className="size-5" aria-hidden />
-                    </span>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="text-sm text-muted-foreground">{description}</p>
-                </Card>
-            ))}
-        </div>
-    );
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map(({ title, description, icon: Icon }) => (
+        <Card key={title} className="grid content-start gap-3 p-5">
+          <span className="grid size-10 place-items-center rounded-lg bg-primary-soft text-primary">
+            <Icon className="size-5" aria-hidden />
+          </span>
+          <h3 className="font-semibold">{title}</h3>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </Card>
+      ))}
+    </div>
+  );
 }
 
 export function FaqSection({ items }: { items: FaqItem[] }) {
-    return (
-        <Section id="faq" title="Frequently asked questions" description="Quick answers about privacy and how the tools work.">
-            <div className="max-w-3xl">
-                <Accordion items={items} />
-            </div>
-        </Section>
-    );
+  return (
+    <Section
+      id="faq"
+      title="Frequently asked questions"
+      description="Quick answers about privacy and how the tools work."
+    >
+      <div className="max-w-3xl">
+        <Accordion items={items} />
+      </div>
+    </Section>
+  );
 }
 
 export function ToolCard({ tool, href }: { tool: ToolMeta; href: string }) {
-    const Icon = tool.icon;
-    return (
-        <Link
-            href={href}
-            className="group grid content-start gap-3 rounded-xl border bg-surface p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
-        >
-            <span className="grid size-10 place-items-center rounded-lg bg-primary-soft text-primary">
-                <Icon className="size-5" aria-hidden />
-            </span>
-            <span className="grid gap-1">
-                <span className="font-semibold group-hover:text-primary">{tool.name}</span>
-                <span className="text-sm text-muted-foreground">{tool.description}</span>
-            </span>
-        </Link>
-    );
+  const Icon = tool.icon;
+  return (
+    <Link
+      href={href}
+      className="group grid content-start gap-3 rounded-xl border bg-surface p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
+    >
+      <span className="grid size-10 place-items-center rounded-lg bg-primary-soft text-primary">
+        <Icon className="size-5" aria-hidden />
+      </span>
+      <span className="grid gap-1">
+        <span className="font-semibold group-hover:text-primary">{tool.name}</span>
+        <span className="text-sm text-muted-foreground">{tool.description}</span>
+      </span>
+    </Link>
+  );
 }
 
 export function ToolExplorer({
-    tools,
-    hrefFor,
+  tools,
+  hrefFor,
 }: {
-    tools: ToolMeta[];
-    hrefFor: (tool: ToolMeta) => string;
+  tools: ToolMeta[];
+  hrefFor: (tool: ToolMeta) => string;
 }) {
-    const [query, setQuery] = useState("");
-    const [category, setCategory] = useState("All");
-    const searchRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const searchRef = useRef<HTMLInputElement>(null);
 
-    useEffect(() => {
-        const onKey = (e: KeyboardEvent) => {
-            const target = e.target as HTMLElement | null;
-            if (e.key === "/" && target?.closest("input,textarea,[contenteditable]") === null) {
-                e.preventDefault();
-                searchRef.current?.focus();
-            }
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (e.key === "/" && target?.closest("input,textarea,[contenteditable]") === null) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
-    const categories = useMemo(() => ["All", ...new Set(tools.map((t) => t.category))], [tools]);
+  const categories = useMemo(() => ["All", ...new Set(tools.map((t) => t.category))], [tools]);
 
-    const filtered = useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return tools.filter((t) => {
-            if (category !== "All" && t.category !== category) return false;
-            if (!q) return true;
-            return [t.name, t.description, t.category, ...(t.keywords ?? [])].some((s) => s.toLowerCase().includes(q));
-        });
-    }, [tools, query, category]);
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return tools.filter((t) => {
+      if (category !== "All" && t.category !== category) return false;
+      if (!q) return true;
+      return [t.name, t.description, t.category, ...(t.keywords ?? [])].some((s) =>
+        s.toLowerCase().includes(q),
+      );
+    });
+  }, [tools, query, category]);
 
-    return (
-        <div className="grid gap-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="relative w-full sm:max-w-sm">
-                    <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-                    <Input
-                        ref={searchRef}
-                        type="search"
-                        aria-label="Search tools"
-                        placeholder="Search tools…  (press / to focus)"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        className="pl-9"
-                    />
-                </div>
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
-                    {categories.map((c) => (
-                        <button
-                            key={c}
-                            type="button"
-                            aria-pressed={category === c}
-                            onClick={() => setCategory(c)}
-                            className="cursor-pointer rounded-full border px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary"
-                        >
-                            {c}
-                        </button>
-                    ))}
-                </div>
-            </div>
-            {filtered.length > 0 ? (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {filtered.map((tool) => (
-                        <ToolCard key={tool.slug} tool={tool} href={hrefFor(tool)} />
-                    ))}
-                </div>
-            ) : (
-                <p className="rounded-xl border border-dashed py-12 text-center text-muted-foreground">
-                    No tools match “{query}”.
-                </p>
-            )}
+  return (
+    <div className="grid gap-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-sm">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
+          <Input
+            ref={searchRef}
+            type="search"
+            aria-label="Search tools"
+            placeholder="Search tools…  (press / to focus)"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="pl-9"
+          />
         </div>
-    );
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
+          {categories.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={category === c}
+              onClick={() => setCategory(c)}
+              className="cursor-pointer rounded-full border px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary"
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+      {filtered.length > 0 ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((tool) => (
+            <ToolCard key={tool.slug} tool={tool} href={hrefFor(tool)} />
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-xl border border-dashed py-12 text-center text-muted-foreground">
+          No tools match “{query}”.
+        </p>
+      )}
+    </div>
+  );
 }
 
-export function PrivacyBadge({ children = "100% local — runs in your browser" }: { children?: ReactNode }) {
-    return (
-        <Badge tone="success">
-            <ShieldCheck className="size-3.5" aria-hidden />
-            {children}
-        </Badge>
-    );
+export function PrivacyBadge({
+  children = "100% local — runs in your browser",
+}: {
+  children?: ReactNode;
+}) {
+  return (
+    <Badge tone="success">
+      <ShieldCheck className="size-3.5" aria-hidden />
+      {children}
+    </Badge>
+  );
 }
 
 export function ToolPage({
-    tool,
-    homeHref,
-    homeLabel,
-    related,
-    hrefFor,
-    children,
+  tool,
+  homeHref,
+  homeLabel,
+  related,
+  hrefFor,
+  children,
 }: {
-    tool: ToolMeta;
-    homeHref: string;
-    homeLabel: string;
-    related: ToolMeta[];
-    hrefFor: (tool: ToolMeta) => string;
-    children: ReactNode;
+  tool: ToolMeta;
+  homeHref: string;
+  homeLabel: string;
+  related: ToolMeta[];
+  hrefFor: (tool: ToolMeta) => string;
+  children: ReactNode;
 }) {
-    const Icon = tool.icon;
-    return (
-        <Container className="grid gap-8 py-8 sm:py-10">
-            <div className="grid gap-4">
-                <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-                    <Link href={homeHref} className="hover:text-foreground">
-                        {homeLabel}
-                    </Link>
-                    <span aria-hidden> / </span>
-                    <span className="text-foreground">{tool.name}</span>
-                </nav>
-                <div className="flex items-start gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
-                        <Icon className="size-6" aria-hidden />
-                    </span>
-                    <div className="grid gap-2">
-                        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tool.name}</h1>
-                        <p className="max-w-2xl text-muted-foreground">{tool.description}</p>
-                        <div>
-                            <PrivacyBadge />
-                        </div>
-                    </div>
-                </div>
+  const Icon = tool.icon;
+  return (
+    <Container className="grid gap-8 py-8 sm:py-10">
+      <div className="grid gap-4">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+          <Link href={homeHref} className="hover:text-foreground">
+            {homeLabel}
+          </Link>
+          <span aria-hidden> / </span>
+          <span className="text-foreground">{tool.name}</span>
+        </nav>
+        <div className="flex items-start gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+            <Icon className="size-6" aria-hidden />
+          </span>
+          <div className="grid gap-2">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tool.name}</h1>
+            <p className="max-w-2xl text-muted-foreground">{tool.description}</p>
+            <div>
+              <PrivacyBadge />
             </div>
+          </div>
+        </div>
+      </div>
 
-            {children}
+      {children}
 
-            {related.length > 0 ? (
-                <section aria-labelledby="related-tools" className="grid gap-4 border-t pt-8">
-                    <h2 id="related-tools" className="text-lg font-semibold">
-                        More tools
-                    </h2>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                        {related.map((t) => (
-                            <Link
-                                key={t.slug}
-                                href={hrefFor(t)}
-                                className="flex items-center gap-3 rounded-lg border bg-surface p-3 text-sm font-medium transition-colors hover:border-primary/50 hover:bg-primary-soft/50"
-                            >
-                                <t.icon className="size-4 text-primary" aria-hidden />
-                                {t.name}
-                            </Link>
-                        ))}
-                    </div>
-                </section>
-            ) : null}
-        </Container>
-    );
+      {related.length > 0 ? (
+        <section aria-labelledby="related-tools" className="grid gap-4 border-t pt-8">
+          <h2 id="related-tools" className="text-lg font-semibold">
+            More tools
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((t) => (
+              <Link
+                key={t.slug}
+                href={hrefFor(t)}
+                className="flex items-center gap-3 rounded-lg border bg-surface p-3 text-sm font-medium transition-colors hover:border-primary/50 hover:bg-primary-soft/50"
+              >
+                <t.icon className="size-4 text-primary" aria-hidden />
+                {t.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </Container>
+  );
 }

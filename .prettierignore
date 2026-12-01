@@ -1,0 +1,10 @@
+node_modules
+dist
+.output
+.nitro
+.tanstack
+.turbo
+.agents
+pnpm-lock.yaml
+skills-lock.json
+routeTree.gen.ts
