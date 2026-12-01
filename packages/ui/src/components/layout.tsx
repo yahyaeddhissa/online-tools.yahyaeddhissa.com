@@ -82,17 +82,17 @@ export function SiteFooter({
     links: NavLink[];
 }) {
     return (
-        <footer className="mt-24 border-t bg-surface">
-            <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-start sm:justify-between">
-                <div className="grid max-w-sm gap-2">
-                    <span className="flex items-center gap-2 font-semibold">
-                        <brand.icon className="size-5 text-primary" />
+        <footer className="mt-24">
+            <Container className="flex border border-dashed bg-surface rounded-xl flex-col gap-6 py-12 sm:px-12 sm:flex-row sm:items-start sm:justify-between">
+                <div className="grid gap-2">
+                    <span className="flex items-center gap-2 sm:text-5xl font-semibold">
+                        <brand.icon className="sm:size-14 text-primary" />
                         {brand.name}
                     </span>
-                    <p className="text-sm text-muted-foreground">{description}</p>
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Lock className="size-3.5" aria-hidden /> Nothing you process ever leaves your device.
-                    </p>
+                    <p className="text-base text-muted-foreground">{description}</p>
+                    <div><p className="inline-flex items-center bg-white/4 border rounded-full pl-2 pr-3 py-1 gap-1.5 mt-8 text-xs text-muted-foreground">
+                        <Lock className="size-3.5" aria-hidden /> Nothing you process ever leaves your device
+                    </p></div>
                 </div>
                 <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     {links.map((l) => (
@@ -101,6 +101,14 @@ export function SiteFooter({
                         </Link>
                     ))}
                 </nav>
+            </Container>
+            <Container className="py-10 px-8">
+                <div>
+                    <p className="font-mono text-xs text-slate-400">All rights reserved</p>
+                    <p className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl text-white">
+                        &copy; {new Date().getFullYear()} Yahya Eddhissa
+                    </p>
+                </div>
             </Container>
         </footer>
     );

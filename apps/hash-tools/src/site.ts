@@ -1,4 +1,4 @@
-import { Cpu, Hash, ShieldCheck, Wifi, Zap } from "lucide-react";
+import { CpuIcon, Hash, ShieldCheckIcon, WifiIcon, ZapIcon } from "lucide-react";
 import type { FaqItem, Feature, NavLink } from "@online-tools/ui";
 
 export const brand = { name: "HashTools", href: "/", icon: Hash };
@@ -11,24 +11,24 @@ export const navLinks: NavLink[] = [
 
 export const features: Feature[] = [
     {
+        icon: ShieldCheckIcon,
         title: "Private by design",
         description: "Text, files, keys and passwords are processed on your device. No uploads, no accounts, no tracking.",
-        icon: ShieldCheck,
     },
     {
+        icon: WifiIcon,
         title: "Works offline",
         description: "Once the page has loaded, every tool keeps working without a network connection.",
-        icon: Wifi,
     },
     {
+        icon: ZapIcon,
         title: "Fast and live",
         description: "Results update as you type. Large files are hashed in streamed chunks to keep memory low.",
-        icon: Zap,
     },
     {
+        icon: CpuIcon,
         title: "Standards-based",
         description: "Built on the browser's Web Crypto API and audited open-source libraries.",
-        icon: Cpu,
     },
 ];
 
