@@ -1,0 +1,9 @@
+{
+  "features": {
+    "ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1": {
+      "version": "1.0.3",
+      "resolved": "ghcr.io/devcontainer-community/devcontainer-features/ripgrep@sha256:5fed7bcc70a222974726a47146f257b58cc96240513ed424793457e39bd7448a",
+      "integrity": "sha256:5fed7bcc70a222974726a47146f257b58cc96240513ed424793457e39bd7448a"
+    }
+  }
+}
