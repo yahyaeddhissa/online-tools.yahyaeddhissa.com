@@ -109,7 +109,11 @@
   }
 
   body {
-    background: var(--background);
+    /* Glow lives on the page so it also sits behind the floating header. */
+    background-color: var(--background);
+    background-image: radial-gradient(60% 100% at 50% 0%, var(--primary-soft), transparent);
+    background-size: 100% 640px;
+    background-repeat: no-repeat;
     color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
