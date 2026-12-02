@@ -59,7 +59,10 @@ export function SiteHeader({ brand, links }: { brand: Brand; links: NavLink[] })
                                 className="group inline-flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-muted md:hidden"
                             >
                                 <Menu className="size-5 group-aria-expanded:hidden" aria-hidden />
-                                <X className="hidden size-5 group-aria-expanded:block" aria-hidden />
+                                <X
+                                    className="hidden size-5 group-aria-expanded:block"
+                                    aria-hidden
+                                />
                             </Disclosure>
                         </div>
                     </div>
@@ -100,7 +103,8 @@ export function SiteFooter({
                     <p className="text-base text-muted-foreground">{description}</p>
                     <div>
                         <p className="inline-flex items-center bg-white/4 border rounded-full pl-2 pr-3 py-1 gap-1.5 mt-8 text-xs text-muted-foreground">
-                            <Lock className="size-3.5" aria-hidden /> Nothing you process ever leaves your device
+                            <Lock className="size-3.5" aria-hidden /> Nothing you process ever
+                            leaves your device
                         </p>
                     </div>
                 </div>
@@ -152,7 +156,9 @@ export function Hero({
                 <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
                     {title} {highlight ? <span className="text-primary">{highlight}</span> : null}
                 </h1>
-                <p className="max-w-2xl text-lg text-balance text-muted-foreground">{description}</p>
+                <p className="max-w-2xl text-lg text-balance text-muted-foreground">
+                    {description}
+                </p>
                 <div className="flex flex-wrap justify-center gap-3">
                     {primary ? (
                         <Link href={primary.href} className={buttonStyles({ size: "lg" })}>
@@ -202,7 +208,9 @@ export function Section({
             <Container>
                 <div className="mb-8 grid gap-2">
                     <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
-                    {description ? <p className="max-w-2xl text-muted-foreground">{description}</p> : null}
+                    {description ? (
+                        <p className="max-w-2xl text-muted-foreground">{description}</p>
+                    ) : null}
                 </div>
                 {children}
             </Container>
@@ -314,7 +322,11 @@ export function ToolExplorer({
                             className="pl-9"
                         />
                     </div>
-                    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
+                    <div
+                        className="flex flex-wrap gap-1.5"
+                        role="group"
+                        aria-label="Filter by category"
+                    >
                         {categories.map((c) => (
                             <button
                                 key={c}
@@ -388,7 +400,9 @@ export function ToolPage({
                         <Icon className="size-6" aria-hidden />
                     </span>
                     <div className="grid gap-2">
-                        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tool.name}</h1>
+                        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                            {tool.name}
+                        </h1>
                         <p className="max-w-2xl text-muted-foreground">{tool.description}</p>
                         <div>
                             <PrivacyBadge />

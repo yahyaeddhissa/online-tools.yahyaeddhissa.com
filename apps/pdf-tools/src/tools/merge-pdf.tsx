@@ -116,7 +116,7 @@ export default function MergePdf() {
             );
             setResult({
                 blob: new Blob([bytes as BlobPart], { type: "application/pdf" }),
-                filename: toPdfFilename(name),
+                filename: toPdfFilename(name, "merged"),
                 pages,
                 files: ready.length,
             });
@@ -168,7 +168,9 @@ export default function MergePdf() {
                                     onClick={() =>
                                         update((prev) =>
                                             [...prev].sort((a, b) =>
-                                                a.file.name.localeCompare(b.file.name, undefined, { numeric: true }),
+                                                a.file.name.localeCompare(b.file.name, undefined, {
+                                                    numeric: true,
+                                                }),
                                             ),
                                         )
                                     }
@@ -218,7 +220,9 @@ export default function MergePdf() {
                                     className={cn(
                                         "group relative flex flex-col overflow-hidden rounded-xl border bg-surface shadow-xs transition",
                                         dragId === item.id && "opacity-40",
-                                        overId === item.id && dragId !== item.id && "ring-2 ring-primary",
+                                        overId === item.id &&
+                                        dragId !== item.id &&
+                                        "ring-2 ring-primary",
                                         item.status === "error" && "border-destructive/40",
                                     )}
                                 >
@@ -237,8 +241,13 @@ export default function MergePdf() {
                                             />
                                         ) : (
                                             <div className="grid justify-items-center gap-2 px-3 text-center">
-                                                <AlertCircle className="size-6 text-destructive" aria-hidden />
-                                                <p className="text-xs text-destructive">{item.error}</p>
+                                                <AlertCircle
+                                                    className="size-6 text-destructive"
+                                                    aria-hidden
+                                                />
+                                                <p className="text-xs text-destructive">
+                                                    {item.error}
+                                                </p>
                                             </div>
                                         )}
 
@@ -257,7 +266,10 @@ export default function MergePdf() {
 
                                     <div className="grid gap-2 p-3">
                                         <div className="min-w-0">
-                                            <p className="truncate text-sm font-medium" title={item.file.name}>
+                                            <p
+                                                className="truncate text-sm font-medium"
+                                                title={item.file.name}
+                                            >
                                                 {item.file.name}
                                             </p>
                                             <p className="text-xs text-muted-foreground">
@@ -314,11 +326,17 @@ export default function MergePdf() {
                                     className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-success/30 bg-success-soft p-4"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="size-8 shrink-0 text-success" aria-hidden />
+                                        <CheckCircle2
+                                            className="size-8 shrink-0 text-success"
+                                            aria-hidden
+                                        />
                                         <div>
-                                            <p className="font-semibold">Your merged PDF is ready</p>
+                                            <p className="font-semibold">
+                                                Your merged PDF is ready
+                                            </p>
                                             <p className="text-sm text-muted-foreground">
-                                                {result.filename} · {result.files} files · {result.pages} pages ·{" "}
+                                                {result.filename} · {result.files} files ·{" "}
+                                                {result.pages} pages ·{" "}
                                                 {formatBytes(result.blob.size)}
                                             </p>
                                         </div>
@@ -326,7 +344,9 @@ export default function MergePdf() {
                                     <div className="flex flex-wrap gap-2">
                                         <Button
                                             size="lg"
-                                            onClick={() => downloadBlob(result.blob, result.filename)}
+                                            onClick={() =>
+                                                downloadBlob(result.blob, result.filename)
+                                            }
                                             autoFocus
                                         >
                                             <Download className="size-4" aria-hidden /> Download
@@ -361,7 +381,10 @@ export default function MergePdf() {
                                         </Field>
                                     </div>
                                     <div className="flex flex-col items-end gap-2">
-                                        <p className="text-sm text-muted-foreground" aria-live="polite">
+                                        <p
+                                            className="text-sm text-muted-foreground"
+                                            aria-live="polite"
+                                        >
                                             {loading
                                                 ? "Reading files…"
                                                 : ready.length < 2
@@ -369,8 +392,15 @@ export default function MergePdf() {
                                                     : `${ready.length} files · ${totalPages} pages · ${formatBytes(totalSize)}`}
                                             {failed > 0 && !loading ? ` · ${failed} skipped` : ""}
                                         </p>
-                                        <Button size="lg" onClick={merge} disabled={!canMerge} loading={merging}>
-                                            {!merging ? <Combine className="size-4" aria-hidden /> : null}
+                                        <Button
+                                            size="lg"
+                                            onClick={merge}
+                                            disabled={!canMerge}
+                                            loading={merging}
+                                        >
+                                            {!merging ? (
+                                                <Combine className="size-4" aria-hidden />
+                                            ) : null}
                                             {merging
                                                 ? "Merging…"
                                                 : ready.length >= 2
@@ -381,14 +411,19 @@ export default function MergePdf() {
                                 </div>
                             )}
 
-                            {merging ? <Progress value={(progress ?? 0) * 100} label="Merge progress" /> : null}
+                            {merging ? (
+                                <Progress value={(progress ?? 0) * 100} label="Merge progress" />
+                            ) : null}
 
                             {error ? (
                                 <p
                                     role="alert"
                                     className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive-soft p-3 text-sm"
                                 >
-                                    <AlertCircle className="size-4 shrink-0 text-destructive" aria-hidden />
+                                    <AlertCircle
+                                        className="size-4 shrink-0 text-destructive"
+                                        aria-hidden
+                                    />
                                     {error}
                                 </p>
                             ) : null}

@@ -3,5 +3,5 @@
 @source "../../../packages/ui/src";
 
 :root {
-  --brand-hue: 265;
+    --brand-hue: 265;
 }

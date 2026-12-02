@@ -8,3 +8,5 @@ dist
 pnpm-lock.yaml
 skills-lock.json
 routeTree.gen.ts
+.devcontainer
+.github

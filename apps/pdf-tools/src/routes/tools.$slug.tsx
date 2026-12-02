@@ -12,14 +12,14 @@ export const Route = createFileRoute("/tools/$slug")({
     head: ({ loaderData }) => ({
         meta: loaderData
             ? [
-                { title: `${loaderData.name} — PDFTools` },
-                {
-                    name: "description",
-                    content: `${loaderData.description} Runs locally in your browser.`,
-                },
-                { property: "og:title", content: `${loaderData.name} — PDFTools` },
-                { property: "og:description", content: loaderData.description },
-            ]
+                  { title: `${loaderData.name} — PDFTools` },
+                  {
+                      name: "description",
+                      content: `${loaderData.description} Runs locally in your browser.`,
+                  },
+                  { property: "og:title", content: `${loaderData.name} — PDFTools` },
+                  { property: "og:description", content: loaderData.description },
+              ]
             : [],
     }),
     component: ToolRoute,
@@ -39,7 +39,10 @@ function ToolRoute() {
         >
             <Suspense
                 fallback={
-                    <div className="h-64 animate-pulse rounded-xl bg-muted" aria-label="Loading tool" />
+                    <div
+                        className="h-64 animate-pulse rounded-xl bg-muted"
+                        aria-label="Loading tool"
+                    />
                 }
             >
                 <Component />

@@ -13,7 +13,7 @@ import appCss from "~/styles.css?url";
 
 const title = "PDFTools — private online PDF tools that run in your browser";
 const description =
-    "Free online PDF tools to merge and more. Everything runs locally in your browser, so your documents are never uploaded.";
+    "Free online PDF tools to merge, split, organize, compress, convert and edit PDFs. Everything runs locally in your browser, so your documents are never uploaded.";
 
 export const Route = createRootRoute({
     head: () => ({
