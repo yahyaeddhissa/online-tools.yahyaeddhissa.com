@@ -282,6 +282,7 @@ export function ToolExplorer({
     }, []);
 
     const categories = useMemo(() => ["All", ...new Set(tools.map((t) => t.category))], [tools]);
+    const showControls = tools.length > 3;
 
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase();
@@ -296,36 +297,38 @@ export function ToolExplorer({
 
     return (
         <div className="grid gap-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="relative w-full sm:max-w-sm">
-                    <Search
-                        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-                        aria-hidden
-                    />
-                    <Input
-                        ref={searchRef}
-                        type="search"
-                        aria-label="Search tools"
-                        placeholder="Search tools…  (press / to focus)"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        className="pl-9"
-                    />
+            {showControls ? (
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="relative w-full sm:max-w-sm">
+                        <Search
+                            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                            aria-hidden
+                        />
+                        <Input
+                            ref={searchRef}
+                            type="search"
+                            aria-label="Search tools"
+                            placeholder="Search tools…  (press / to focus)"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            className="pl-9"
+                        />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
+                        {categories.map((c) => (
+                            <button
+                                key={c}
+                                type="button"
+                                aria-pressed={category === c}
+                                onClick={() => setCategory(c)}
+                                className="cursor-pointer rounded-full border px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary"
+                            >
+                                {c}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
-                    {categories.map((c) => (
-                        <button
-                            key={c}
-                            type="button"
-                            aria-pressed={category === c}
-                            onClick={() => setCategory(c)}
-                            className="cursor-pointer rounded-full border px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary"
-                        >
-                            {c}
-                        </button>
-                    ))}
-                </div>
-            </div>
+            ) : null}
             {filtered.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {filtered.map((tool) => (
