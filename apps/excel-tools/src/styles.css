@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@online-tools/ui/theme.css";
+@source "../../../packages/ui/src";
+
+:root {
+    --brand-hue: 152;
+}
