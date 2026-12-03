@@ -11,7 +11,9 @@ function LegalPage({ title, children }: { title: string; children: ReactNode }) 
         <Container className="py-12 sm:py-16">
             <article className="mx-auto grid max-w-4xl gap-8">
                 <header className="grid gap-3 border-b border-white/5 pb-8">
-                    <p className="text-sm font-medium text-primary">Yahya Eddhissa / Online Tools</p>
+                    <p className="text-sm font-medium text-primary">
+                        Yahya Eddhissa / OnlineTools
+                    </p>
                     <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
                     <p className="text-sm text-muted-foreground">Last updated: December 3, 2026</p>
                 </header>
@@ -34,9 +36,9 @@ export function PrivacyPolicyPage() {
     return (
         <LegalPage title="Privacy Policy">
             <p className="text-base leading-7 text-muted-foreground">
-                This policy covers ExcelTools, HashTools, and PDFTools, operated by Yahya Eddhissa.
-                It explains what happens to information when you visit these sites and use their
-                tools.
+                This policy covers OnlineTools and its toolsets, including ExcelTools, HashTools,
+                and PDFTools, operated by Yahya Eddhissa. It explains what happens to information
+                when you visit these sites and use their tools.
             </p>
 
             <LegalSection title="Files and tool inputs">
@@ -54,10 +56,10 @@ export function PrivacyPolicyPage() {
 
             <LegalSection title="Vercel Web Analytics">
                 <p>
-                    Production deployments may use Vercel Web Analytics to understand aggregate
-                    site traffic. When enabled, analytics can include page views, page URLs,
-                    referrers, timestamps, approximate location, and browser, operating system, or
-                    device information. Do not put confidential information in a page URL.
+                    Production deployments may use Vercel Web Analytics to understand aggregate site
+                    traffic. When enabled, analytics can include page views, page URLs, referrers,
+                    timestamps, approximate location, and browser, operating system, or device
+                    information. Do not put confidential information in a page URL.
                 </p>
                 <p>
                     Vercel says Web Analytics does not use cookies. It derives a visitor identifier
@@ -77,10 +79,10 @@ export function PrivacyPolicyPage() {
 
             <LegalSection title="Hosting and technical information">
                 <p>
-                    The sites are intended to be hosted on Vercel. When your browser requests a
-                    page or asset, Vercel may process standard connection and request information,
-                    such as an IP address, user agent, and request time, to deliver and secure the
-                    sites. Vercel's handling of that information is described in its{" "}
+                    The sites are intended to be hosted on Vercel. When your browser requests a page
+                    or asset, Vercel may process standard connection and request information, such
+                    as an IP address, user agent, and request time, to deliver and secure the sites.
+                    Vercel's handling of that information is described in its{" "}
                     <a
                         href={vercelPrivacyUrl}
                         target="_blank"
@@ -131,8 +133,9 @@ export function TermsOfUsePage() {
     return (
         <LegalPage title="Terms of Use">
             <p className="text-sm leading-7 text-muted-foreground">
-                These terms apply to ExcelTools, HashTools, and PDFTools, operated by Yahya
-                Eddhissa. By using a site or its tools, you agree to these terms.
+                These terms apply to OnlineTools and its toolsets, including ExcelTools, HashTools,
+                and PDFTools, operated by Yahya Eddhissa. By using a site or its tools, you agree to
+                these terms.
             </p>
 
             <LegalSection title="Free tools">
