@@ -1,3 +1,4 @@
+export { PrivacyPolicyPage, TermsOfUsePage } from "./components/legal";
 export { Accordion } from "./components/accordion";
 export {
     Button,
@@ -40,4 +41,4 @@ export { Tooltip } from "./components/tooltip";
 export { useCopyToClipboard, useDebouncedValue } from "./hooks";
 export { cn, downloadBlob, formatBytes } from "./lib/utils";
 export { Link, LinkProvider, type LinkProps } from "./link";
-export type { FaqItem, Feature, NavLink, ToolMeta } from "./types";
+export type { FaqItem, Feature, FooterGroup, NavLink, ToolMeta } from "./types";

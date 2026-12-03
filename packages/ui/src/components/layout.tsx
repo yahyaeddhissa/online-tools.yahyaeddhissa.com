@@ -11,7 +11,7 @@ import {
 } from "react";
 import { Link } from "../link";
 import { cn } from "../lib/utils";
-import type { FaqItem, Feature, NavLink, ToolMeta } from "../types";
+import type { FaqItem, Feature, FooterGroup, NavLink, ToolMeta } from "../types";
 import { Accordion } from "./accordion";
 import { Badge, Card } from "./card";
 import { buttonStyles } from "./button";
@@ -25,7 +25,7 @@ export interface Brand {
 }
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
-    return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)} {...props} />;
+    return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6", className)} {...props} />;
 }
 
 export function SiteHeader({ brand, links }: { brand: Brand; links: NavLink[] }) {
@@ -83,50 +83,143 @@ export function SiteHeader({ brand, links }: { brand: Brand; links: NavLink[] })
     );
 }
 
+function FooterWordmark({ text }: { text: string }) {
+    const textRef = useRef<SVGTextElement>(null);
+    const [width, setWidth] = useState(1000);
+
+    useEffect(() => {
+        let active = true;
+        document.fonts.ready.then(() => {
+            const measured = textRef.current?.getComputedTextLength();
+            if (active && measured) setWidth(Math.ceil(measured));
+        });
+        return () => {
+            active = false;
+        };
+    }, [text]);
+
+    return (
+        <svg
+            aria-hidden
+            viewBox={`0 0 ${width} 175`}
+            className="block w-full text-foreground select-none"
+        >
+            <defs>
+                <linearGradient id="footer-wordmark-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stopColor="currentColor" stopOpacity="0.2" />
+                    <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+                </linearGradient>
+            </defs>
+            <text
+                ref={textRef}
+                x="0"
+                y="200"
+                fontSize="240"
+                fontWeight="700"
+                fill="url(#footer-wordmark-fill)"
+                className="font-sans"
+            >
+                {text}
+            </text>
+        </svg>
+    );
+}
+
 export function SiteFooter({
     brand,
     description,
     links,
+    groups,
 }: {
     brand: Brand;
     description: string;
     links: NavLink[];
+    groups?: FooterGroup[];
 }) {
     return (
         <footer className="mt-24">
-            <Container className="flex border border-dashed bg-surface rounded-xl flex-col gap-6 py-12 sm:px-12 sm:flex-row sm:items-start sm:justify-between">
-                <div className="grid gap-2">
-                    <span className="flex items-center gap-2 sm:text-5xl font-semibold">
-                        <brand.icon className="sm:size-14 text-primary" />
-                        {brand.name}
-                    </span>
-                    <p className="text-base text-muted-foreground">{description}</p>
+            <Container>
+                <div className=" border border-dashed bg-surface rounded-xl py-12 sm:px-12 flex flex-col">
+                    <div className="flex border-b pb-12 border-white/5 flex-col sm:flex-row sm:items-start sm:justify-between">
+                        <div className="grid gap-2">
+                            <span className="flex items-center gap-2 sm:text-5xl font-semibold">
+                                <brand.icon className="sm:size-14 text-primary" />
+                                {brand.name}
+                            </span>
+                            <p className="text-base text-muted-foreground">{description}</p>
+                            <div>
+                                <p className="inline-flex items-center bg-white/4 border rounded-full pl-2 pr-3 py-1 gap-1.5 mt-8 text-xs text-muted-foreground">
+                                    <Lock className="size-3.5" aria-hidden /> Nothing you process
+                                    ever leaves your device
+                                </p>
+                            </div>
+                        </div>
+                        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                            {links.map((l) => (
+                                <Link
+                                    key={l.href}
+                                    href={l.href}
+                                    className="text-muted-foreground hover:text-foreground"
+                                >
+                                    {l.label}
+                                </Link>
+                            ))}
+                        </nav>
+                    </div>
+                    {groups?.length ? (
+                        <nav
+                            aria-label="Sitemap"
+                            className="grid gap-x-8 gap-y-8 pt-12 sm:grid-cols-2 lg:grid-cols-5"
+                        >
+                            {groups.map((group) => (
+                                <section key={group.title} className="grid content-start gap-3">
+                                    <h3 className="text-sm font-semibold">{group.title}</h3>
+                                    <ul className="grid gap-2">
+                                        {group.links.map((l) => (
+                                            <li key={l.href}>
+                                                <Link
+                                                    href={l.href}
+                                                    className="text-sm text-muted-foreground hover:text-foreground"
+                                                >
+                                                    {l.label}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            ))}
+                        </nav>
+                    ) : null}
+                </div>
+                <div className="py-8 sm:px-12 mb-4 flex items-end justify-between border-b border-white/5">
                     <div>
-                        <p className="inline-flex items-center bg-white/4 border rounded-full pl-2 pr-3 py-1 gap-1.5 mt-8 text-xs text-muted-foreground">
-                            <Lock className="size-3.5" aria-hidden /> Nothing you process ever
-                            leaves your device
+                        <p className="text-base text-slate-400">All rights reserved</p>
+                        <p className="mt-2 text-2xl font-medium tracking-tight sm:text-2xl text-white">
+                            Copyright &copy; {new Date().getFullYear()} Yahya Eddhissa
                         </p>
                     </div>
-                </div>
-                <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                    {links.map((l) => (
+                    <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-base">
                         <Link
-                            key={l.href}
-                            href={l.href}
+                            href="/privacy"
                             className="text-muted-foreground hover:text-foreground"
                         >
-                            {l.label}
+                            Privacy
                         </Link>
-                    ))}
-                </nav>
-            </Container>
-            <Container className="py-10 px-8">
-                <div>
-                    <p className="font-mono text-xs text-slate-400">All rights reserved</p>
-                    <p className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl text-white">
-                        &copy; {new Date().getFullYear()} Yahya Eddhissa
-                    </p>
+                        <Link
+                            href="/terms"
+                            className="text-muted-foreground hover:text-foreground"
+                        >
+                            Terms
+                        </Link>
+                        <Link
+                            href="https://github.com/yahyaeddhissa/online-tools.yahyaeddhissa.com"
+                            className="text-muted-foreground hover:text-foreground"
+                        >
+                            Source code
+                        </Link>
+                    </nav>
                 </div>
+                <FooterWordmark text={brand.name} />
             </Container>
         </footer>
     );

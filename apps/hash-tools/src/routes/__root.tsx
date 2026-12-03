@@ -5,11 +5,20 @@ import {
     SiteFooter,
     SiteHeader,
     themeInitScript,
+    type FooterGroup,
 } from "@online-tools/ui";
 import type { ReactNode } from "react";
 import { AppLink } from "~/components/app-link";
 import { brand, navLinks } from "~/site";
 import appCss from "~/styles.css?url";
+import { toolHref, tools } from "~/tools/registry";
+
+const footerGroups: FooterGroup[] = [...new Set(tools.map((t) => t.category))].map((category) => ({
+    title: category,
+    links: tools
+        .filter((t) => t.category === category)
+        .map((t) => ({ label: t.name, href: toolHref(t) })),
+}));
 
 const title = "HashTools — private online hash, encryption & encoding tools";
 const description =
@@ -46,6 +55,7 @@ function RootComponent() {
                         brand={brand}
                         description="Private, in-browser hashing, encryption and encoding tools."
                         links={navLinks}
+                        groups={footerGroups}
                     />
                 </div>
             </LinkProvider>

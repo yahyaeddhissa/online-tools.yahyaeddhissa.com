@@ -6,7 +6,11 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["bradlc.vscode-tailwindcss", "esbenp.prettier-vscode"]
+      "extensions": [
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode",
+        "hwencc.html-tag-wrapper"
+      ]
     }
   }
 }

@@ -5,11 +5,20 @@ import {
     SiteFooter,
     SiteHeader,
     themeInitScript,
+    type FooterGroup,
 } from "@online-tools/ui";
 import type { ReactNode } from "react";
 import { AppLink } from "~/components/app-link";
 import { brand, navLinks } from "~/site";
 import appCss from "~/styles.css?url";
+import { toolHref, tools } from "~/tools/registry";
+
+const footerGroups: FooterGroup[] = [...new Set(tools.map((t) => t.category))].map((category) => ({
+    title: category,
+    links: tools
+        .filter((t) => t.category === category)
+        .map((t) => ({ label: t.name, href: toolHref(t) })),
+}));
 
 const title = "ExcelTools — private online Excel tools that run in your browser";
 const description =
@@ -46,6 +55,7 @@ function RootComponent() {
                         brand={brand}
                         description="Private Excel tools that run entirely in your browser."
                         links={navLinks}
+                        groups={footerGroups}
                     />
                 </div>
             </LinkProvider>
